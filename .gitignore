@@ -1,0 +1,20 @@
+node_modules/
+
+.env*
+!.env.example
+
+# hardhat build dir
+contracts/artifacts/
+contracts/cache/
+
+# hardhat and kurtois networks
+contracts/ignition/deployments/chain-31337/
+contracts/ignition/deployments/chain-3151908/
+
+**/data/
+*.sqlite
+*.sqlite-*
+*.pdf
+bench/secrets/
+
+.DS_Store
