@@ -1,7 +1,7 @@
 packages:
-  - "contracts/*"
-  - "bench/*"
-  - "core/*"
-  - "app/*"
+  - contracts
+  - bench
+  - core
+  - app
 allowBuilds:
-  esbuild: set this to true or false
+  esbuild: true

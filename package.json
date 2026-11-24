@@ -6,7 +6,9 @@
   "main": "index.js",
   "scripts": {
     "build": "pnpm -r run build",
-    "test": "pnpm -r run test"
+    "test": "pnpm -r run test",
+    "test:contracts": "pnpm -C contracts hardhat test",
+    "build:contracts": "pnpm -C contracts hardhat build"
   },
   "keywords": [],
   "author": "",
