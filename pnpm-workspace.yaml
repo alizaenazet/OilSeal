@@ -5,3 +5,15 @@ packages:
   - app
 allowBuilds:
   esbuild: true
+catalog:
+  "@openzeppelin/merkle-tree": ^1.0.8
+  "viem": ^2.58.4
+  "@types/node": ^26.0.0
+permissions:
+  hardhat:
+    skills: [hardhat, hardhat-toolbox-viem]
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills

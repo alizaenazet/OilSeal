@@ -10,5 +10,12 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@openzeppelin/merkle-tree": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "viem": "catalog:"
+  }
 }
