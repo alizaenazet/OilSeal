@@ -1,3 +1,5 @@
+// File fully Ai generated.
+//
 // Builds the shared test vector once and saves it to core/test-vectors/leaf.json.
 // The contract tests, core/ and later the browser all check against these exact
 // bytes. The secrets are random, so a re-run changes every value: it refuses to
@@ -13,7 +15,9 @@ const outDir = new URL("../test-vectors/", import.meta.url);
 const outFile = new URL("leaf.json", outDir);
 
 if (existsSync(outFile) && !process.argv.includes("--force")) {
-  console.error(`${outFile.pathname} already exists. Pass --force to replace it.`);
+  console.error(
+    `${outFile.pathname} already exists. Pass --force to replace it.`,
+  );
   process.exit(1);
 }
 

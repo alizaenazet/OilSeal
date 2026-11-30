@@ -1,4 +1,4 @@
-// partialy code genarate by AI
+// File partialy code genarate by AI
 
 import { network } from "hardhat";
 import { makeBatch } from "../../core/helper/batch.js";
@@ -86,7 +86,7 @@ describe("OilSealMerkle", async function () {
     return { ...ctx, ...batch };
   }
 
-  // Design A, for the shared-vector cross-check
+  // Design A, for the shared vector cross check
   async function deployRegistryFixture() {
     const [admin, factory, relayer] = await viem.getWalletClients();
     const registry = await viem.deployContract("OilSealRegistry", [
