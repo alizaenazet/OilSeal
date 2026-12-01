@@ -9,7 +9,7 @@
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { keccak256, stringToHex } from "viem";
-import { makeBatch } from "../helper/batch.js";
+import { makeBatch } from "../../contracts/test/helpers/batch.js";
 
 const outDir = new URL("../test-vectors/", import.meta.url);
 const outFile = new URL("leaf.json", outDir);

@@ -9,7 +9,8 @@
     "test": "pnpm -r run test",
     "test:contracts": "pnpm -C contracts hardhat test",
     "build:contracts": "pnpm -C contracts hardhat build",
-    "test:core": "pnpm -C core test"
+    "test:core": "pnpm -C core test",
+    "deploy:local": "pnpm -C contracts hardhat ignition deploy ignition/modules/OilSeal.ts --network localhost --reset && tsx contracts/scripts/export-to-core.ts"
   },
   "keywords": [],
   "author": "",
