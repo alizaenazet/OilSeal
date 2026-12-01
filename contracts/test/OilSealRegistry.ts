@@ -8,8 +8,7 @@ describe("OilSealRegistery", async function () {
   const { viem, networkHelpers } = await network.connect();
   const publicClient = await viem.getPublicClient();
 
-  const SKU = stringToHex("OIL-10W40-1L", { size: 23 });
-  const SKU2 = stringToHex("OIL-50W30-4L", { size: 23 });
+  const SKU = stringToHex("OIL-10W40-1L", { size: 20 });
 
   const secret = (n: number) => keccak256(stringToHex(`unit-${n}`));
   const unitHash = (s: `0x${string}`) => keccak256(s);

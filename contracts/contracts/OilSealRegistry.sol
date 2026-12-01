@@ -15,7 +15,7 @@ contract OilSealRegistry is AccessControl {
     struct Unit {
         bool isRegistered;
         uint64 claimedAt;
-        bytes23 sku; // make it fit the slot in 32 bytes
+        bytes20 sku; // make it fit the slot in 32 bytes
     }
 
     mapping(bytes32 unitHash => Unit) public units;
@@ -28,12 +28,12 @@ contract OilSealRegistry is AccessControl {
 
     event Claimed(bytes32 indexed unitHash, string city, bytes32 deviceHash, uint64 at);
 
-    function registerUnits(bytes32[] calldata unitHashes, bytes23 sku) external onlyRole(FACTORY_ROLE) {
+    function registerUnits(bytes32[] calldata unitHashes, bytes20 sku) external onlyRole(FACTORY_ROLE) {
         if (unitHashes.length == 0) {
             revert EmptyUnits();
         }
 
-        if (sku == bytes23(0)) {
+        if (sku == bytes20(0)) {
             revert EmptySku();
         }
 
@@ -48,7 +48,7 @@ contract OilSealRegistry is AccessControl {
     function verify(bytes32 unitSecret)
         external
         view
-        returns (bool isRegistered, bool isClaimed, uint64 claimedAt, bytes23 sku)
+        returns (bool isRegistered, bool isClaimed, uint64 claimedAt, bytes20 sku)
     {
         Unit storage _unit = units[keccak256(abi.encodePacked(unitSecret))];
 

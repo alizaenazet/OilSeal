@@ -9,7 +9,7 @@ contract OilSealMerkle is AccessControl {
         bytes32 root;
         uint32 count;
         uint64 registeredAt;
-        bytes23 sku;
+        bytes20 sku;
     }
     bytes32 public constant FACTORY_ROLE = keccak256("FACTORY_ROLE");
     bytes32 public constant RELAYER_ROLE = keccak256("RELAYER_ROLE");
@@ -28,13 +28,13 @@ contract OilSealMerkle is AccessControl {
     error InvalidProof();
     error AlreadyClaimed();
 
-    event BatchRegistered(bytes32 indexed batchId, bytes32 root, uint32 count, bytes23 sku, address registeredBy);
+    event BatchRegistered(bytes32 indexed batchId, bytes32 root, uint32 count, bytes20 sku, address registeredBy);
     event Claimed(bytes32 indexed batchId, uint256 indexed unitId, string city, bytes32 deviceHash, uint64 at);
 
-    function registerBatch(bytes32 batchId, bytes32 root, uint32 count, bytes23 sku) external onlyRole(FACTORY_ROLE) {
+    function registerBatch(bytes32 batchId, bytes32 root, uint32 count, bytes20 sku) external onlyRole(FACTORY_ROLE) {
         if (root == bytes32(0)) revert EmptyRoot();
         if (count == uint32(0)) revert EmptyCount();
-        if (sku == bytes23(0)) revert EmptySku();
+        if (sku == bytes20(0)) revert EmptySku();
         if (batches[batchId].registeredAt != uint64(0)) revert BatchExists();
 
         batches[batchId] = Batch(root, count, uint64(block.timestamp), sku);
@@ -51,17 +51,17 @@ contract OilSealMerkle is AccessControl {
     function verify(bytes32 batchId, uint256 unitId, bytes32 secret, bytes32[] calldata proof)
         public
         view
-        returns (bool valid, bool claimed, uint64 claimedAt_, bytes23 sku)
+        returns (bool valid, bool claimed, uint64 claimedAt_, bytes20 sku)
     {
         Batch storage _batch = batches[batchId];
         if (_batch.registeredAt == uint64(0) || unitId >= _batch.count) {
-            return (false, false, uint64(0), bytes23(0));
+            return (false, false, uint64(0), bytes20(0));
         }
 
         bool isGoodProof = MerkleProof.verifyCalldata(proof, _batch.root, _leaf(batchId, unitId, secret));
 
         if (!isGoodProof) {
-            return (false, false, uint64(0), bytes23(0));
+            return (false, false, uint64(0), bytes20(0));
         }
 
         uint64 at = claimedAt[batchId][unitId];

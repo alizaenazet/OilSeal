@@ -40,7 +40,7 @@ const vector = {
   proof: tree.getProof(unitIndex),
   count,
   sku,
-  skuHex: stringToHex(sku, { size: 23 }),
+  skuHex: stringToHex(sku, { size: 20 }),
 };
 
 mkdirSync(outDir, { recursive: true });
