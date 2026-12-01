@@ -1,7 +1,7 @@
 // File partialy code genarate by AI
 
 import { network } from "hardhat";
-import { makeBatch } from "../../core/helper/batch.js";
+import { makeBatch } from "./helpers/batch.js";
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

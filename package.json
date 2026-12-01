@@ -8,7 +8,8 @@
     "build": "pnpm -r run build",
     "test": "pnpm -r run test",
     "test:contracts": "pnpm -C contracts hardhat test",
-    "build:contracts": "pnpm -C contracts hardhat build"
+    "build:contracts": "pnpm -C contracts hardhat build",
+    "test:core": "pnpm -C core test"
   },
   "keywords": [],
   "author": "",

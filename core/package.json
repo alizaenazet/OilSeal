@@ -5,17 +5,27 @@
   "private": true,
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "tsx --test src/**/*.test.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@openzeppelin/merkle-tree": "catalog:"
+    "@openzeppelin/merkle-tree": "catalog:",
+    "better-sqlite3": "^13.2.0"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "catalog:",
     "viem": "catalog:"
+  },
+  "exports": {
+    "./batch": "./src/batch.ts",
+    "./networks": "./src/networks.ts",
+    "./contracts": "./src/contracts.ts",
+    "./db.server": "./src/db.server.ts",
+    "./chain.server": "./src/chain.server.ts",
+    "./relayer.server": "./src/relayer.server.ts"
   }
 }
