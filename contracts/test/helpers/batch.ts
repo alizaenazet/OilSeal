@@ -27,3 +27,26 @@ export function makeBatch(batchId: `0x${string}`, unitCounts: number) {
 
   return { root: tree.root as `0x${string}`, tree, units };
 }
+
+export type BatchTree = StandardMerkleTree<
+  [`0x${string}`, string, `0x${string}`]
+>;
+
+export function treeToJson(tree: BatchTree): string {
+  return JSON.stringify(tree.dump());
+}
+
+export function scanUrl(
+  baseUrl: string,
+  chainId: number,
+  batchId: `0x${string}`,
+  unitId: number | bigint,
+  secret: `0x${string}`,
+): string {
+  const url = new URL(`${baseUrl.replace(/\/+$/, "")}/v`);
+  url.searchParams.set("c", String(chainId));
+  url.searchParams.set("b", batchId);
+  url.searchParams.set("u", String(unitId));
+  url.searchParams.set("s", secret);
+  return url.toString();
+}
