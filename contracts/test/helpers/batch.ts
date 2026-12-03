@@ -29,11 +29,13 @@ export function makeBatch(batchId: `0x${string}`, unitCounts: number) {
 }
 
 export type BatchTree = StandardMerkleTree<
-  [`0x${string}`, string, `0x${string}`]
+  [`0x${string}`, bigint, `0x${string}`]
 >;
 
 export function treeToJson(tree: BatchTree): string {
-  return JSON.stringify(tree.dump());
+  return JSON.stringify(tree.dump(), (_key, value) =>
+    typeof value == "bigint" ? value.toString() : value,
+  );
 }
 
 export function scanUrl(

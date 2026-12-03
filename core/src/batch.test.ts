@@ -1,4 +1,4 @@
-// Ai generated file.
+// Mostly Ai generated file.
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
@@ -107,7 +107,11 @@ describe("leaf.json vector", () => {
 });
 
 describe("buildBatch uses the same leaf encoding as the contract", () => {
-  const batch = buildBatch({ batchNo: 1, count: 5, sku: vector.sku });
+  const batch = buildBatch({
+    batchNo: "JKT-2026-12-002",
+    count: 5,
+    sku: vector.sku,
+  });
 
   it("returns the encoded SKU", () => {
     assert.equal(batch.skuHex, vector.skuHex);
