@@ -1,4 +1,4 @@
-import type { Chain } from "viem";
+import { type Chain } from "viem";
 import { hardhat, optimismSepolia, sepolia } from "viem/chains";
 
 export type NetworkConfig = {

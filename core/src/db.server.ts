@@ -8,7 +8,7 @@ const g = globalThis as unknown as { __oilsealDB?: Database.Database };
 
 function openDB(): Database.Database {
   mkdirSync(dirname(dbPath), { recursive: true });
-  const db = new Database();
+  const db = new Database(dbPath);
 
   db.pragma("journal_mode = WAL");
   db.pragma("synchronous = NORMAL");

@@ -88,9 +88,9 @@ export const abis = {
         },
         {
           "indexed": false,
-          "internalType": "bytes23",
+          "internalType": "bytes20",
           "name": "sku",
-          "type": "bytes23"
+          "type": "bytes20"
         },
         {
           "indexed": false,
@@ -279,9 +279,9 @@ export const abis = {
           "type": "uint64"
         },
         {
-          "internalType": "bytes23",
+          "internalType": "bytes20",
           "name": "sku",
-          "type": "bytes23"
+          "type": "bytes20"
         }
       ],
       "stateMutability": "view",
@@ -428,9 +428,9 @@ export const abis = {
           "type": "uint32"
         },
         {
-          "internalType": "bytes23",
+          "internalType": "bytes20",
           "name": "sku",
-          "type": "bytes23"
+          "type": "bytes20"
         }
       ],
       "name": "registerBatch",
@@ -534,9 +534,9 @@ export const abis = {
           "type": "uint64"
         },
         {
-          "internalType": "bytes23",
+          "internalType": "bytes20",
           "name": "sku",
-          "type": "bytes23"
+          "type": "bytes20"
         }
       ],
       "stateMutability": "view",
@@ -838,9 +838,9 @@ export const abis = {
           "type": "bytes32[]"
         },
         {
-          "internalType": "bytes23",
+          "internalType": "bytes20",
           "name": "sku",
-          "type": "bytes23"
+          "type": "bytes20"
         }
       ],
       "name": "registerUnits",
@@ -924,9 +924,9 @@ export const abis = {
           "type": "uint64"
         },
         {
-          "internalType": "bytes23",
+          "internalType": "bytes20",
           "name": "sku",
-          "type": "bytes23"
+          "type": "bytes20"
         }
       ],
       "stateMutability": "view",
@@ -958,9 +958,9 @@ export const abis = {
           "type": "uint64"
         },
         {
-          "internalType": "bytes23",
+          "internalType": "bytes20",
           "name": "sku",
-          "type": "bytes23"
+          "type": "bytes20"
         }
       ],
       "stateMutability": "view",
@@ -971,8 +971,8 @@ export const abis = {
 
 export const addresses = {
   31337: {
-    OilSealMerkle: "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
-    OilSealRegistry: "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    OilSealMerkle: "0x0B306BF915C4d645ff596e518fAf3F9669b97016",
+    OilSealRegistry: "0x959922bE3CAee4b8Cd9a407cc3ac1C251C2007B1",
   },
 } as const;
 

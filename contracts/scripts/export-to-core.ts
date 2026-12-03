@@ -27,8 +27,8 @@ const MODULE_ID = "OilSeal";
 const CONTRACT_NAMES = ["OilSealMerkle", "OilSealRegistry"] as const;
 type ContractName = (typeof CONTRACT_NAMES)[number];
 
-const coreDir = path.resolve(import.meta.dirname, "..");
-const contractsDir = path.resolve(coreDir, "..", "contracts");
+const contractsDir = path.resolve(import.meta.dirname, "..");
+const coreDir = path.resolve(contractsDir, "..", "core");
 const deploymentsDir = path.join(contractsDir, "ignition", "deployments");
 const outFile = path.join(coreDir, "src", "contracts.ts");
 
